@@ -1,0 +1,8 @@
+{
+  "id": "window-snap",
+  "name": "Window Snap",
+  "version": "1.0.0",
+  "apiVersion": 1,
+  "description": "Ctrl+Alt+Left/Right puts the focused window on half of its screen, Ctrl+Alt+Return maximizes it.",
+  "permissions": ["hotkey", "window"]
+}

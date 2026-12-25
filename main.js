@@ -1,13 +1,29 @@
-// Moves the focused window to a part of the screen it is on. `visibleFrame`
-// is the screen without the menu bar and the Dock.
+// Moves the focused window to a part of the screen it is on. Every layout has
+// a hot key in the plugin's settings, under the same name.
 
+// `area` is the screen without the menu bar and the Dock, `frame` the window.
 const layouts = {
-  "ctrl+alt+left": (area) => ({ ...area, width: Math.floor(area.width / 2) }),
-  "ctrl+alt+right": (area) => {
+  leftHalf: (area) => ({ ...area, width: Math.floor(area.width / 2) }),
+  rightHalf: (area) => {
     const left = Math.floor(area.width / 2);
     return { ...area, x: area.x + left, width: area.width - left };
   },
-  "ctrl+alt+return": (area) => area,
+  topHalf: (area) => ({ ...area, height: Math.floor(area.height / 2) }),
+  bottomHalf: (area) => {
+    const top = Math.floor(area.height / 2);
+    return { ...area, y: area.y + top, height: area.height - top };
+  },
+  maximize: (area) => area,
+  center: (area, frame) => {
+    const width = Math.min(frame.width, area.width);
+    const height = Math.min(frame.height, area.height);
+    return {
+      x: area.x + Math.round((area.width - width) / 2),
+      y: area.y + Math.round((area.height - height) / 2),
+      width,
+      height,
+    };
+  },
 };
 
 function overlap(a, b) {
@@ -25,10 +41,10 @@ function screenOf(window) {
     );
 }
 
-for (const [combo, layout] of Object.entries(layouts)) {
-  sunmao.hotkey.register(combo, () => {
+for (const [key, layout] of Object.entries(layouts)) {
+  sunmao.settings.bindHotkey(key, () => {
     const window = sunmao.window.focused();
     if (!window) return;
-    sunmao.window.setFrame(window, layout(screenOf(window).visibleFrame));
+    sunmao.window.setFrame(window, layout(screenOf(window).visibleFrame, window.frame));
   });
 }

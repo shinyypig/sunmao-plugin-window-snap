@@ -1,0 +1,17 @@
+{
+  "Window Snap": "窗口贴边",
+  "Swipe with two fingers on a window's title bar: left or right for half of the screen, up to maximize, down to minimize. Double-tap with two fingers to center. Hot keys do the same and more for the focused window.": "在窗口标题栏上双指滑动：左右滑占半屏，上滑最大化，下滑最小化；双指双击居中。也可以用快捷键操作当前窗口。",
+  "Gestures on title bars": "标题栏手势",
+  "Swipe or double-tap with two fingers while the pointer is on a title bar. Elsewhere, swiping scrolls as usual. A swipe counts once the fingers lift; slide back to cancel.": "鼠标停在标题栏上时，双指滑动或双击生效，其他位置照常滚动。手指离开时才触发，滑回去可以取消。",
+  "Swipe distance": "滑动距离",
+  "Short": "短",
+  "Normal": "标准",
+  "Long": "长",
+  "Animate windows": "窗口动画",
+  "Left half": "左半屏",
+  "Right half": "右半屏",
+  "Top half": "上半屏",
+  "Bottom half": "下半屏",
+  "Maximize": "最大化",
+  "Center": "居中"
+}

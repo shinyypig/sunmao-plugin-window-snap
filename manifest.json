@@ -3,6 +3,8 @@
   "name": "Window Snap",
   "version": "1.4.0",
   "apiVersion": 1,
+  "author": "shinyypig",
+  "homepage": "https://github.com/shinyypig/sunmao-plugin-window-snap",
   "description": "Swipe with two fingers on a window's title bar: left or right for half of the screen, up to maximize, down to minimize. Double-tap with two fingers to center. Hot keys do the same and more for the focused window.",
   "icon": "rectangle.split.2x1",
   "permissions": ["gesture", "hotkey", "window"],

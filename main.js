@@ -47,8 +47,12 @@ function screenOf(window) {
     );
 }
 
+function frameFor(window, layout) {
+  return layout(screenOf(window).visibleFrame, window.frame);
+}
+
 function arrange(window, layout) {
-  const frame = layout(screenOf(window).visibleFrame, window.frame);
+  const frame = frameFor(window, layout);
   // 0 seconds puts it there at once.
   const duration = sunmao.settings.get("animate") ? 0.2 : 0;
   sunmao.window.animate(window, frame, { duration }).catch((error) => console.warn(error.message));
@@ -67,6 +71,18 @@ function raiseAndArrange(window, layout) {
   sunmao.window.focus(window); // it may be behind others
 }
 
+// Shows what lifting the fingers now would do; no direction means nothing.
+function preview(event) {
+  const window = event.direction && sunmao.window.at(event.x, event.y);
+  if (!window?.titleBar) {
+    sunmao.window.preview(null);
+  } else if (event.direction === "down") {
+    sunmao.window.preview(window.frame, { symbol: "arrow.down.right.and.arrow.up.left" });
+  } else {
+    sunmao.window.preview(frameFor(window, swipes[event.direction]), { from: window.frame });
+  }
+}
+
 let subscriptions = [];
 
 function watchGestures() {
@@ -76,7 +92,7 @@ function watchGestures() {
 
   const minDistance = sunmao.settings.get("swipeDistance");
   subscriptions = [
-    sunmao.gesture.onSwipe({ fingers: 2, minDistance }, (event) =>
+    sunmao.gesture.onSwipe({ fingers: 2, minDistance, onUpdate: preview }, (event) =>
       onTitleBar(event, (window) => {
         if (event.direction === "down") sunmao.window.minimize(window);
         else raiseAndArrange(window, swipes[event.direction]);

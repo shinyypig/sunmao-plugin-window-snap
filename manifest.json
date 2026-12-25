@@ -1,7 +1,7 @@
 {
   "id": "window-snap",
   "name": "Window Snap",
-  "version": "1.3.0",
+  "version": "1.4.0",
   "apiVersion": 1,
   "description": "Swipe with two fingers on a window's title bar: left or right for half of the screen, up to maximize, down to minimize. Double-tap with two fingers to center. Hot keys do the same and more for the focused window.",
   "icon": "rectangle.split.2x1",

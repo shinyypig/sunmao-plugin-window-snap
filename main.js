@@ -1,8 +1,9 @@
 // Arranges windows on the screen they are on, in two ways:
 //
 // - Swipe with two fingers while the pointer is on a window's title bar: left
-//   or right for that half, up to maximize, down to minimize. Only there,
-//   because anywhere else two fingers scroll.
+//   or right for that half, up to maximize, down to minimize. Double-tap with
+//   two fingers to center it. Only there, because anywhere else two fingers
+//   scroll.
 // - Every layout has a hot key for the focused window, in the plugin's
 //   settings under the same name.
 
@@ -47,35 +48,49 @@ function screenOf(window) {
 }
 
 function arrange(window, layout) {
-  sunmao.window.setFrame(window, layout(screenOf(window).visibleFrame, window.frame));
+  const frame = layout(screenOf(window).visibleFrame, window.frame);
+  // 0 seconds puts it there at once.
+  const duration = sunmao.settings.get("animate") ? 0.2 : 0;
+  sunmao.window.animate(window, frame, { duration }).catch((error) => console.warn(error.message));
 }
 
 const swipes = { left: layouts.leftHalf, right: layouts.rightHalf, up: layouts.maximize };
 
-function swiped({ direction, x, y }) {
+// Runs `action` with the window whose title bar is at this point, if any.
+function onTitleBar({ x, y }, action) {
   const window = sunmao.window.at(x, y);
-  if (!window?.titleBar) return;
-  if (direction === "down") {
-    sunmao.window.minimize(window);
-  } else {
-    arrange(window, swipes[direction]);
-    sunmao.window.focus(window); // it may have been behind others
-  }
+  if (window?.titleBar) action(window);
 }
 
-let unsubscribe = null;
+function raiseAndArrange(window, layout) {
+  arrange(window, layout);
+  sunmao.window.focus(window); // it may be behind others
+}
 
-function watchSwipes() {
-  unsubscribe?.();
-  unsubscribe = null;
+let subscriptions = [];
+
+function watchGestures() {
+  subscriptions.forEach((unsubscribe) => unsubscribe());
+  subscriptions = [];
   if (!sunmao.settings.get("swipe")) return;
+
   const minDistance = sunmao.settings.get("swipeDistance");
-  unsubscribe = sunmao.gesture.onSwipe({ fingers: 2, minDistance }, swiped);
+  subscriptions = [
+    sunmao.gesture.onSwipe({ fingers: 2, minDistance }, (event) =>
+      onTitleBar(event, (window) => {
+        if (event.direction === "down") sunmao.window.minimize(window);
+        else raiseAndArrange(window, swipes[event.direction]);
+      })
+    ),
+    sunmao.gesture.onTap({ fingers: 2, count: 2 }, (event) =>
+      onTitleBar(event, (window) => raiseAndArrange(window, layouts.center))
+    ),
+  ];
 }
 
-watchSwipes();
-sunmao.settings.onChange("swipe", watchSwipes);
-sunmao.settings.onChange("swipeDistance", watchSwipes);
+watchGestures();
+sunmao.settings.onChange("swipe", watchGestures);
+sunmao.settings.onChange("swipeDistance", watchGestures);
 
 for (const [key, layout] of Object.entries(layouts)) {
   sunmao.settings.bindHotkey(key, () => {

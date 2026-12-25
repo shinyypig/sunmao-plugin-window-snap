@@ -1,17 +1,17 @@
 {
   "id": "window-snap",
   "name": "Window Snap",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "apiVersion": 1,
-  "description": "Swipe with two fingers on a window's title bar: left or right for half of the screen, up to maximize, down to minimize. Hot keys do the same and more for the focused window.",
+  "description": "Swipe with two fingers on a window's title bar: left or right for half of the screen, up to maximize, down to minimize. Double-tap with two fingers to center. Hot keys do the same and more for the focused window.",
   "icon": "rectangle.split.2x1",
   "permissions": ["gesture", "hotkey", "window"],
   "settings": [
     {
       "key": "swipe",
       "type": "toggle",
-      "title": "Swipe on title bars",
-      "description": "Two fingers, with the pointer on the title bar. Elsewhere, swiping scrolls as usual.",
+      "title": "Gestures on title bars",
+      "description": "Swipe or double-tap with two fingers while the pointer is on a title bar. Elsewhere, swiping scrolls as usual. A swipe counts once the fingers lift; slide back to cancel.",
       "default": true
     },
     {
@@ -25,6 +25,7 @@
       ],
       "default": 15
     },
+    { "key": "animate", "type": "toggle", "title": "Animate windows", "default": true },
     { "key": "leftHalf", "type": "hotkey", "title": "Left half", "default": "ctrl+alt+left" },
     { "key": "rightHalf", "type": "hotkey", "title": "Right half", "default": "ctrl+alt+right" },
     { "key": "topHalf", "type": "hotkey", "title": "Top half", "default": "ctrl+alt+up" },

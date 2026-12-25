@@ -1,5 +1,10 @@
-// Moves the focused window to a part of the screen it is on. Every layout has
-// a hot key in the plugin's settings, under the same name.
+// Arranges windows on the screen they are on, in two ways:
+//
+// - Swipe with two fingers while the pointer is on a window's title bar: left
+//   or right for that half, up to maximize, down to minimize. Only there,
+//   because anywhere else two fingers scroll.
+// - Every layout has a hot key for the focused window, in the plugin's
+//   settings under the same name.
 
 // `area` is the screen without the menu bar and the Dock, `frame` the window.
 const layouts = {
@@ -41,10 +46,40 @@ function screenOf(window) {
     );
 }
 
+function arrange(window, layout) {
+  sunmao.window.setFrame(window, layout(screenOf(window).visibleFrame, window.frame));
+}
+
+const swipes = { left: layouts.leftHalf, right: layouts.rightHalf, up: layouts.maximize };
+
+function swiped({ direction, x, y }) {
+  const window = sunmao.window.at(x, y);
+  if (!window?.titleBar) return;
+  if (direction === "down") {
+    sunmao.window.minimize(window);
+  } else {
+    arrange(window, swipes[direction]);
+    sunmao.window.focus(window); // it may have been behind others
+  }
+}
+
+let unsubscribe = null;
+
+function watchSwipes() {
+  unsubscribe?.();
+  unsubscribe = null;
+  if (!sunmao.settings.get("swipe")) return;
+  const minDistance = sunmao.settings.get("swipeDistance");
+  unsubscribe = sunmao.gesture.onSwipe({ fingers: 2, minDistance }, swiped);
+}
+
+watchSwipes();
+sunmao.settings.onChange("swipe", watchSwipes);
+sunmao.settings.onChange("swipeDistance", watchSwipes);
+
 for (const [key, layout] of Object.entries(layouts)) {
   sunmao.settings.bindHotkey(key, () => {
     const window = sunmao.window.focused();
-    if (!window) return;
-    sunmao.window.setFrame(window, layout(screenOf(window).visibleFrame, window.frame));
+    if (window) arrange(window, layout);
   });
 }

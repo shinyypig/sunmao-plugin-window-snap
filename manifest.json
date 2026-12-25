@@ -1,12 +1,30 @@
 {
   "id": "window-snap",
   "name": "Window Snap",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "apiVersion": 1,
-  "description": "Hot keys that put the focused window on half of its screen, maximize it or center it.",
+  "description": "Swipe with two fingers on a window's title bar: left or right for half of the screen, up to maximize, down to minimize. Hot keys do the same and more for the focused window.",
   "icon": "rectangle.split.2x1",
-  "permissions": ["hotkey", "window"],
+  "permissions": ["gesture", "hotkey", "window"],
   "settings": [
+    {
+      "key": "swipe",
+      "type": "toggle",
+      "title": "Swipe on title bars",
+      "description": "Two fingers, with the pointer on the title bar. Elsewhere, swiping scrolls as usual.",
+      "default": true
+    },
+    {
+      "key": "swipeDistance",
+      "type": "select",
+      "title": "Swipe distance",
+      "options": [
+        { "value": 9, "title": "Short" },
+        { "value": 15, "title": "Normal" },
+        { "value": 25, "title": "Long" }
+      ],
+      "default": 15
+    },
     { "key": "leftHalf", "type": "hotkey", "title": "Left half", "default": "ctrl+alt+left" },
     { "key": "rightHalf", "type": "hotkey", "title": "Right half", "default": "ctrl+alt+right" },
     { "key": "topHalf", "type": "hotkey", "title": "Top half", "default": "ctrl+alt+up" },

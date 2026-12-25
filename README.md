@@ -5,6 +5,8 @@ small plugins.
 
 Swipe with two fingers on a window's title bar: left or right for half of the screen, up to maximize, down to minimize. Double-tap with two fingers to center. Hot keys do the same and more for the focused window.
 
+![Swiping a window to the left half, then maximizing it](https://raw.githubusercontent.com/shinyypig/Sunmao/main/docs/images/en/snap.gif)
+
 - A preview shows where the window will go; it moves when you lift your fingers.
 
 ## Settings
